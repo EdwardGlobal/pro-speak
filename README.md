@@ -60,7 +60,25 @@ Unlike static glossaries limited to UI or game feel, **Pro-Speak**:
 
 ## Installation
 
-### English Version (Default Root)
+### Option 1: Copy & Paste to Your AI Agent (Recommended)
+
+Copy one of the prompts below and send it directly to your AI Agent (Antigravity, Codex, Claude Code, Cursor, etc.):
+
+**Install English Version (Default):**
+
+```text
+Please install the pro-speak skill from https://github.com/EdwardGlobal/pro-speak (using the root SKILL.md and references/ folder) into my agent skills directory and enable it.
+```
+
+**Install Simplified Chinese Version (`zh-CN/`):**
+
+```text
+Please install the Chinese version of the pro-speak skill from https://github.com/EdwardGlobal/pro-speak (using the zh-CN/SKILL.md and zh-CN/references/ folder) into my agent skills directory and enable it.
+```
+
+### Option 2: CLI Installation
+
+**English Version (Default Root):**
 
 ```bash
 npx skills add EdwardGlobal/pro-speak
@@ -72,7 +90,7 @@ Or install into your personal skills directory:
 python install-personal-skill.py --repo EdwardGlobal/pro-speak
 ```
 
-### Simplified Chinese Version (`zh-CN/`)
+**Simplified Chinese Version (`zh-CN/`):**
 
 ```bash
 npx skills add EdwardGlobal/pro-speak --path zh-CN
