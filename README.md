@@ -2,59 +2,60 @@
 
 # Pro-Speak
 
-> **Translate plain-language feelings into professional terminology and executable specifications—for any domain.**
+> **Turn voice dictation and rough ideas into professional specifications and a plan you can approve before work starts.**
 
-An Agent Skill designed for vibe coders, founders, designers, and builders who know *what* feels off or *what* outcome they want, without knowing the industry jargon to steer AI accurately.
+An Agent Skill for vibe coders, founders, designers, and builders who can describe the outcome they want in everyday language.
 
 ---
 
 ## Why Pro-Speak?
 
-When you tell an AI *"make this page look more premium and less messy"* or *"the button feels laggy,"* plain adjectives hide unspoken defaults. Without shared terminology, AI fills in the blanks with generic templates, neon gradients, or surface-level tweaks.
+A long voice note can mix goals, examples, and things you want to avoid. Phrases like “make it feel more premium” or “the button feels slow” can also mean several different things. Pro-Speak gives you a chance to check what the agent heard and fill in decisions before it acts.
 
-Unlike static glossaries limited to UI or game feel, **Pro-Speak**:
-- **Covers any domain** via on-demand reference cards (UI/Web, PPT/HTML Decks, UX/Interaction, Engineering Systems) plus a **Cross-Domain 4-Column Method** that extracts 4–8 practitioner terms on the spot for unfamiliar industries (e.g., manufacturing, finance, healthcare, operations).
-- **Translates both ways**: turns your plain words into verifiable engineering/design specs, and explains every technical term back to you in one everyday sentence.
-- **Zero-noise explicit trigger**: only activates when you explicitly invoke `pro-speak` or ask to translate plain language into professional specs—never interrupts routine tasks.
+- **Professional understanding and an initial plan**: The agent covers the details you gave it without a fixed line limit. It loads domain reference cards as needed, explains technical terms in everyday language on first use, and flags open decisions.
+- **Plain-language follow-up**: The agent groups the questions that affect the result so you can answer in one reply, including by voice.
+- **A plan you confirm before execution**: The agent turns your answers into specifications and concrete acceptance checks. It stays read-only until you approve the plan.
+
+Pro-Speak activates only when you name `pro-speak` (or `prospeak`) or explicitly ask for this workflow.
 
 ---
 
 ## How It Works
 
-1. **Find the Scenario**: Unpacks subjective words (*"premium"*, *"snappy"*, *"cluttered"*) into known facts, hypotheses, and open decisions.
-2. **Activate Domain Terms**: Loads only the matching reference card (or extracts 4–8 frontline terms for unfamiliar domains) and writes checkable acceptance criteria.
-3. **Choose the Interaction Lane**:
-   - **Fast Lane** *(local, reversible fixes)*: Fixes the issue within scope, verifies the boundary case, and delivers a 3–5 line **Plain-Language Readout Card**.
-   - **Alignment Lane** *(open-ended creation, visual direction, multi-step flows)*: Presents a Plain-Language Restatement, Spec Mapping Table, 2–3 Direction Choices, and an Anti-List for your approval **before** writing code.
-4. **Deliver by Contract**: Verifies every frozen parameter and actively tests against the Anti-List.
+1. **Review the request and draft a plan.** Read the relevant material, separate facts from hypotheses and open decisions, and show the initial plan in enough detail to cover the request.
+2. **Fill gaps in plain language.** If consequential decisions are open, expect a batch of usually 2–5 questions with the recommended option first and a short reason. A new material choice can prompt one additional round. This step is skipped when the plan has no gaps that affect the outcome, scope, or risk.
+3. **Confirm the finalized plan.** Review the goal, what will count as success, the steps, risks and rollback, and what to avoid or leave out. The agent waits for explicit approval before making changes. If you request a plan only, delivery ends here.
+4. **Execute and verify.** The agent checks that the approved outcomes occur and actively tests for prohibited outcomes. It reports pass, fail, or unverified with evidence for each check.
 
 ---
 
 ## Use Cases & Example Prompts
 
-### 1. Website / UI / PPT Visual Direction *(Alignment Lane)*
-- **What you might normally say**: *"Build me a clean, high-end product homepage—don't make it look like a cheap AI template."*
-- **With `pro-speak`**:
-  > *"Use `pro-speak` to plan this homepage: first-time visitors should immediately understand what we do, and the vibe should feel restrained and credible rather than like a generic AI template."*
-- **What you get**: Instead of blindly generating dark-mode neon cards, the agent unpacks *"clean & credible"* into **Visual Hierarchy**, **Whitespace Ratio**, **Type Scale**, **Evidence Anchors**, and an **Anti-Slop Checklist**, then gives you 2–3 plain-language choices and an Anti-List to approve before coding.
+### 1. Website / UI / PPT Visual Direction
 
-### 2. Fixing Sluggish Interactions *(Fast Lane)*
-- **What you might normally say**: *"The like and save buttons feel laggy every time I click them."*
+- **What you might normally say**: *“Build me a clean, high-end product homepage that feels credible.”*
 - **With `pro-speak`**:
-  > *"Use `pro-speak` to check why this save button feels slow and fix it."*
-- **What you get**: The agent distinguishes initial feedback from API completion, applies **Optimistic UI** and **Pending State** safeguards, tests both normal and offline-rollback paths, and returns a 4-line Plain-Language Readout Card explaining what changed and how it was verified.
+  > *“Use `pro-speak` to plan this homepage. First-time visitors should immediately understand what we do. I want the page to feel restrained and credible.”*
+- **What you get**: An initial plan covering **visual hierarchy** (what visitors notice first) and **evidence anchors** (proof placed next to a claim). The agent asks about any open choices and waits for you to approve the final plan before editing.
 
-### 3. Entering an Unfamiliar Industry *(Cross-Domain 4-Column Method)*
-- **What you might normally say**: *"I need a dashboard for a factory's quoting and sampling process, but I don't know the standard metrics."*
+### 2. Fixing Sluggish Interactions
+
+- **What you might normally say**: *“The like and save buttons feel laggy every time I click them.”*
 - **With `pro-speak`**:
-  > *"Use `pro-speak` to design a quoting and sampling dashboard for an export factory. I only know the boss wants to spot delayed orders and low-margin jobs early."*
-- **What you get**: On-the-spot extraction of practitioner terms (e.g., *On-Time Delivery (OTD)*, *Sample Lead Time*, *Gross Margin Threshold*, *Exception Attribution*), each mapped to checkable parameters and anti-patterns.
+  > *“Use `pro-speak` to check why this save button feels slow and plan a fix.”*
+- **What you get**: A read-only look at how soon the button responds and when the save finishes. The plan can specify what you see during a save and after a failed attempt. After approval, the agent checks both paths and gives you the evidence.
+
+### 3. Entering an Unfamiliar Industry (Cross-Domain 4-Column Method)
+
+- **With `pro-speak`**:
+  > *“Use `pro-speak` to design a quoting and sampling dashboard for an export factory. The boss wants to spot delayed orders and low-margin jobs early.”*
+- **What you get**: Practitioner terms such as **sample lead time** (how long a sample takes from request to completion), mapped to checkable definitions and common errors. The agent asks which definitions or thresholds you need to decide.
 
 ### 4. Spec-Only Handoff for Engineering or Another Agent
-- **What you might normally say**: *"Write down what I want so a developer can build and test it without guessing."*
+
 - **With `pro-speak`**:
-  > *"Don't edit code yet—use `pro-speak` to translate my requirements into an engineering acceptance spec: ..."*
-- **What you get**: Testable, falsifiable acceptance criteria with environment, inputs, observation points, thresholds, and negative examples.
+  > *“Use `pro-speak` to turn these requirements into an engineering acceptance spec. I only need the plan.”*
+- **What you get**: A plan with testable conditions covering the environment, inputs, observation points, thresholds, and counterexamples.
 
 ---
 
