@@ -12,9 +12,9 @@ An Agent Skill for vibe coders, founders, designers, and builders who can descri
 
 A long voice note can mix goals, examples, and things you want to avoid. Phrases like “make it feel more premium” or “the button feels slow” can also mean several different things. Pro-Speak gives you a chance to check what the agent heard and fill in decisions before it acts.
 
-- **Professional understanding and an initial plan**: The agent covers the details you gave it without a fixed line limit. It loads domain reference cards as needed, explains technical terms in everyday language on first use, and flags open decisions.
-- **Plain-language follow-up**: The agent groups the questions that affect the result so you can answer in one reply, including by voice.
-- **A plan you confirm before execution**: The agent turns your answers into specifications and concrete acceptance checks. It stays read-only until you approve the plan.
+- **One-turn confirmation for small tasks**: When a change is small, clear in impact, and has only 1–2 minor choices, collapse alignment into one concise turn (key finding + default recommendation + reply to execute) instead of two rigid stops.
+- **One concise plain-text contract, no black box**: State the target, verified rule sources, hard bars, failure conditions, verification methods, and `[Open]` creative space directly in chat—low attention cost, zero drift.
+- **Downstream specialist skills win**: Read matching specialist skills first and preserve every built-in human checkpoint. Only for open-ended tasks without built-in gates that have both high directional ambiguity and expensive rework, suggest pausing on one minimal sample.
 
 Pro-Speak activates only when you name `pro-speak` (or `prospeak`) or explicitly ask for this workflow.
 
@@ -22,10 +22,10 @@ Pro-Speak activates only when you name `pro-speak` (or `prospeak`) or explicitly
 
 ## How It Works
 
-1. **Review the request and draft a plan.** Read the relevant material, separate facts from hypotheses and open decisions, and show the initial plan in enough detail to cover the request.
-2. **Fill gaps in plain language.** If consequential decisions are open, expect a batch of usually 2–5 questions with the recommended option first and a short reason. A new material choice can prompt one additional round. This step is skipped when the plan has no gaps that affect the outcome, scope, or risk.
-3. **Confirm the finalized plan.** Review the goal, what will count as success, the steps, risks and rollback, and what to avoid or leave out. The agent waits for explicit approval before making changes. If you request a plan only, delivery ends here.
-4. **Execute and verify.** The agent checks that the approved outcomes occur and actively tests for prohibited outcomes. It reports pass, fail, or unverified with evidence for each check.
+1. **Read-only alignment and rule checks.** Inspect relevant materials and matching skills, separate facts from hypotheses and gaps, and keep long input intact. Small changes take a single-turn confirmation.
+2. **Plain-language batch follow-up.** Ask material open questions in one round (usually 2–5), recommended option first with a short reason; never re-ask rules already locked in read specs. Skip when nothing consequential is open.
+3. **Concise plain-text contract and hard gate.** State the target, read rules and preserved checkpoints, hard bars/checks, `[Open]` creative space, and any required risk/rollback notes. Only explicit approval authorizes execution—**revision requests like “change item X” do not**. Plan-only requests deliver full steps and stop.
+4. **Execute and verify safely.** Verify positive outcomes with real evidence and check prohibitions via **isolated simulation, dry runs, or static checks** (never trigger side-effecting prohibited actions in real environments). Pair high-risk changes with rerunnable tests and independent read-only review. Anything lacking evidence is marked **Unverified**.
 
 ---
 

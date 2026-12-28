@@ -8,11 +8,10 @@ description: >-
 
 # Pro-Speak
 
-Turn rough notes or voice dictation into a professional understanding of the request, fill gaps in plain language, and produce an executable plan. Execute only after confirmation.
-
-Reply in the user's language. In the analysis and plan, explain each technical term in everyday language in parentheses on first use. Keep follow-up questions entirely in plain language.
-
-**Stay read-only until the user explicitly confirms.** Before then, do not modify files, delegate execution, or run operations with side effects.
+Turn rough notes or voice dictation into: **alignment & gap-filling → concise plain-text contract → execute after approval**.
+Reply in the user's language. Explain each new technical term that matters to a decision in everyday language in parentheses on first use (do not add jargon just to sound professional). Keep follow-up questions entirely in plain language.
+**Stay read-only until explicit approval.** Before then, do not modify files, delegate execution, or run operations with side effects.
+**One concise plain-text contract, nothing hidden behind the curtain.** Write key outcomes, verified rule sources, failure conditions, verification methods, and `[Open]` creative space directly in chat—low attention cost, zero black box, zero drift.
 
 ## Trigger and scope
 
@@ -20,13 +19,13 @@ Reply in the user's language. In the analysis and plan, explain each technical t
 - Activate when the user explicitly asks to turn their ideas into professional terms and an executable plan and to clarify anything they missed.
 - Routine instructions such as “make the button blue,” “build a homepage,” or “optimize this” do not activate the skill on their own.
 - When citing, installing, evaluating, discussing, or editing this skill, treat its examples as examples.
-- If the user asks only for a plan or specification, deliver the finalized plan and stop there.
-- Honor explicit constraints, approved directions, and delivery formats. Reuse decisions the user already made.
-- Follow the full alignment workflow by default. Skip Step 2 only if Step 1 finds no gaps that could change the outcome, scope, or risk.
+- **Honor delivery scope:** If the user asks only for a plan or specification, deliver the **full step-by-step plan, checks, and boundaries** in Step 3 and stop there—do not compress it into a minimal approval card, and do not execute.
+- **Downstream specialist skills win:** When a task matches a specialist skill (writing, presentations, design, etc.), **read its actual files first** and preserve every built-in step and human checkpoint (e.g., option blind picks, multi-choice selection, final review). Never skip or merge them.
+- **Full alignment by default, light confirmation for small tasks:** When a change is small, clear in impact, and has only 1–2 minor choices, collapse intake and confirmation into **one short turn** (flag key findings from read-only inspection + default recommendation + “reply confirmed/go ahead to execute”) instead of forcing two separate stops or a full contract block. Skip Step 2 only when Step 1 finds no gaps.
 
-## Step 1 · Read-only intake and initial professional plan
+## Step 1 · Read-only intake and initial alignment
 
-Inspect relevant materials, code, documents, examples, and evidence of failures as needed. Then account for the user's full input.
+Inspect relevant materials, code, documents, matching skills, conventions, and failure evidence as needed. Then account for the user's full input.
 
 ### 1. Load relevant terminology on demand
 
@@ -40,7 +39,7 @@ Read only the cards relevant to the task. For work across domains, identify what
 | Architecture, latency, concurrency, reliability, or job queues | [Engineering Systems](references/engineering-systems.md) |
 | Data analysis, business rules for automation, specialized questions, or gaps in the other cards | [Cross-Domain 4-Column Method](references/general-domains.md) |
 
-In unfamiliar domains, identify 4–8 terms practitioners use and map each to metrics, checkable parameters, and anti-patterns. Check project definitions and reliable sources first. Mark anything you cannot substantiate as unverified. Replace terms when a more precise concept fits. Show only terms that affect a decision or an acceptance check.
+In unfamiliar domains, identify 4–8 terms practitioners use and map each to metrics, checkable parameters, and anti-patterns. Check project definitions and reliable sources first. Mark anything you cannot substantiate as unverified. Show only terms that affect a decision or an acceptance check.
 
 Unpack ambiguous descriptions of how something feels, then establish who does what, under which conditions, what feels wrong, and what visible change the user wants.
 
@@ -52,65 +51,74 @@ Unpack ambiguous descriptions of how something feels, then establish who does wh
 | Faster | Too much waiting or too many steps | Time per stage, number of actions, retries after failure |
 | Professional | Credible evidence, precise wording, or consistent styling | Sources, terminology, layout inconsistencies |
 
-### 2. Separate three kinds of information
+### 2. Separate three kinds of information (internal check)
 
-- **Known facts** include key points from the user's own words, current behavior, existing evidence, and constraints on what may change.
-- **Hypotheses to verify** include plausible inferences or causes and the observations that would distinguish them.
-- **Gaps and open decisions** are missing or disputed details that could affect the outcome, scope, cost, or risk.
+- **Known facts**: key points from the user's own words, current behavior, rules and evidence actually read, and constraints on what may change.
+- **Hypotheses to verify**: plausible inferences or causes and the observations that would distinguish them.
+- **Gaps and open decisions**: missing or disputed details that could affect the outcome, scope, cost, or risk.
 
-### 3. Present the initial professional understanding and plan
+### 3. Present concise initial alignment
 
-Match the depth to the user's input, with **no fixed line limit**. Cover every key point so the user can quickly check what you understood and see what still needs an answer.
+**No fixed line limit**—when long input contains specific requirements, list them explicitly under `Captured specifics`, cutting only filler and obvious boilerplate:
 
-- **One-line goal** stating the visible outcome.
-- **Professional interpretation** organized by cause and effect, component, or sequence. Use precise terms with an everyday explanation in parentheses on first use.
-- **Initial execution plan** with ordered steps. Where possible, give the action, files or resources, expected result, and verification method for each step. Mark unresolved details `[To confirm]` and leave them open.
-- **Assumptions, negative list, and out-of-scope items** that distinguish explicit prohibitions, outcomes to avoid, and deferred work.
-- **Gaps to clarify** listing details that could affect success and should inform Step 2.
+- **One-line goal** stating the visible outcome (plus `Captured specifics` when input is long, with no truncation).
+- **Rules read and preserved checkpoints**: actual paths/specs read and the downstream checkpoints that must remain intact (write `none` if no specialist skill applies; **never claim inheritance without reading**).
+- **Initial outcomes and `[To confirm]` items**: 2–4 concise lines naming the key hard constraints/failure conditions and `[Open]` creative space; mark unresolved points `[To confirm]`.
+- **Gaps to clarify** feeding Step 2.
 
-Give units, counting rules, sample scope, and the basis for any numbers. If a baseline is missing, explain how to measure it. Use details from reference images, positive and negative examples, or side-by-side choices to express visual preferences.
+Give units, counting rules, sample scope, and the basis for any numbers; if a baseline is missing, explain how to measure it. Express visual preferences with examples or side-by-side choices rather than vague adjectives.
 
-**Done when** every key point maps back to the user's input, first-use terms are explained, each open gap is marked `[To confirm]`, and no writes have occurred.
+**Done when** every key point from the user is captured, cited rules come from actual reads, new terms are explained on first use, all `[To confirm]` gaps are explicit, and no writes have occurred.
 
 ## Step 2 · Plain-language batch follow-up questions
 
 Use structured questioning to uncover overlooked needs, edge cases, failure paths, and decisions the user needs to make.
 
-- **Use everyday language throughout.** Ask about a situation, an action, and what the user should see. For example, ask “If someone accidentally clicks Submit twice, should we count it once or tell them it was already submitted?”
-- **Ask in one batch by default.** Group material questions about the outcome, scope, cost, or risk into one round, usually **2–5 questions**, so the user can answer in one voice reply. If the answers open a new material choice, ask **at most one additional round**.
-- **Offer choices the user can act on.** Give two or three meaningfully different options per question. Put the recommendation first with a one-sentence reason, and allow a free-form answer. When priorities conflict, such as speed and accuracy, state the trade-off and recommend a choice.
-- **Ask only what matters.** Resolve questions you can answer from context yourself. Suggest a default for low-risk, reversible details. Ask fewer questions when fewer are needed.
-- **Adapt to the environment.** Prefer interactive choices or an approval card when available. In chat or a terminal, use clearly numbered choices.
-- **Skip this step** if Step 1 finds no gaps that could change the outcome, scope, or risk. Proceed to the confirmation gate in Step 3.
+- **Use everyday language throughout.** Ask about a situation, an action, and what the user should see (e.g., “If someone clicks Submit twice, should we count it once or tell them it was already submitted?”).
+- **Ask in one batch by default.** Group material questions about the outcome, scope, cost, or risk into one round, usually **2–5 questions**, so the user can answer in one voice reply. If answers open a new material fork, ask **at most one additional round**.
+- **Offer actionable choices.** Give 2–3 meaningfully different options per question. Put the recommendation first with a one-sentence reason, and allow free-form answers. When priorities conflict (e.g., speed vs. accuracy), state the trade-off and recommend a choice.
+- **Ask only what matters.** Resolve what context already answers. **Follow rules already written in read skills, project specs, or user preferences without re-asking them.** Suggest a default for low-risk reversible details.
+- **Adapt to the environment.** Prefer interactive choices or an approval card when available. In chat or a terminal, use clearly numbered choices. Do not depend on platform-specific slash commands.
+- **Skip this step** if Step 1 finds no gaps that could change the outcome, scope, or risk.
 
-**Done when** the user has explicitly answered or accepted a default for every open item that could affect the outcome, scope, or risk.
+**Done when** every open item affecting the outcome, scope, or risk has an explicit answer or accepted default.
 
-## Step 3 · Finalized professional plan and hard confirmation gate
+## Step 3 · Concise plain-text contract and hard gate
 
-- Translate every plain-language answer from Step 2 into precise professional terms and checkable conditions. Keep the first-use explanations in parentheses, integrate the answers into the initial plan, and resolve all `[To confirm]` placeholders.
-- If no follow-up questions were needed and the initial plan has no open placeholders, reference the initial plan and add the acceptance mapping before asking for confirmation.
-- Include these five sections in the finalized plan:
-  1. **One-line goal**
-  2. **Spec mapping table** using `| What you want to see | Approach and terms (with plain meanings) | How to verify |`
-  3. **Step-by-step plan** in execution order, with the action, files or resources, expected result, and verification method for each step. Write key acceptance checks in this form:
-     > With [environment and inputs], perform [action] and observe [metric] at [evidence location]. It passes when [threshold or example] is met and [counterexample] does not occur.
-  4. **Risks, rollback, and approval points** covering the affected scope, how to revert, and where human approval is required for data deletion, irreversible operations, permission changes, or changes that tightly couple components.
-  5. **Negative list and out-of-scope items** distinguishing explicit prohibitions, outcomes to avoid, and deferred work. State how to detect violations.
+Translate Step 2's answers into checkable conditions (keeping first-use plain explanations for new terms) and clear all `[To confirm]` placeholders.
+**This single plain-text message is the sole contract for both approval and verification**—no hidden “background contract.”
 
-**Hard gate:** After presenting the finalized plan, stop and wait for the user's explicit response, such as “confirmed,” “go ahead,” or “change item X.” Execute only after explicit approval of the plan covering the next action.
+### Match depth to delivery scope
 
-- If approval is partial, keep settled decisions and ask only about remaining items that affect execution.
-- If the direction changes later, reopen only the affected decisions and the conditions that need to be checked again.
+- **When executing (default concise contract, readable on one screen):**
+  1. **One-line target**
+  2. **Rules read and preserved checkpoints**: `<actual paths/specs read>` | intact downstream human checkpoints (e.g., a specialist skill's built-in selection/review gates)
+  3. **Locked vs. open**:
+     - **Key outcomes / failure conditions / checks** (hard bar; for engineering/data write `environment & input → action → evidence location → threshold or example → disallowed counterexample`; for non-quantifiable items state observable facts without inventing numbers)
+     - **`[Open]` creative space**: explicitly leave layout, metaphors, pacing, and implementation details flexible when no single right answer exists. Leave subjective taste to human eyes on the deliverable (or sample below)—do not treat thumbnails or one fixed reference as objective aesthetic proof.
+  4. **Risks and checkpoints (when applicable)**:
+     - For data deletion, irreversible operations, permission changes, public publishing, or tightly coupled refactors, **explicitly list impact scope, rollback, and required human approval points** (and pair high-risk engineering with **rerunnable tests + independent read-only review**).
+     - **Optional sample checkpoint (only for open-ended tasks without built-in downstream gates):** If a downstream skill already defines checkpoints, follow those directly without adding extra samples. Only when no built-in gate exists **and** both conditions hold—**high directional ambiguity** (no prior template / ≥2 diverging paths / subjective taste) **and** **expensive rework** (batch fan-out or tight coupling / heavy quota or runtime / hard to revert or requires human effort)—suggest pausing on one minimal representative sample (e.g., 1 core slide, homepage primary flow, or 2–3 batch outputs); otherwise default to delivering the full draft in one pass. Never force the pause if the user prefers going straight to full delivery.
 
-**Done when** explicit approval covers the next action. If the user requested only a plan, finish by delivering it.
+- **When delivering a plan only (no execution):** Deliver the full step-by-step plan (`action`, `files/resources`, `expected result`, `check method`), verified rule sources, risks/rollback, and negative list, then stop.
 
-## Step 4 · Contract execution and verification
+### Hard gate
 
-- Make the smallest reliable change within the approved plan and preserve adjacent behavior.
-- **Positive verification:** Check every finalized specification and acceptance threshold.
-- **Negative verification:** Actively try to trigger each prohibited outcome.
-- Inspect actual rendering for visual work. Walk through success and failure paths for flows. Trace data outputs back to their inputs. Observe real outcomes and side effects for engineering work.
-- Mark each check **Pass / Fail / Unverified** and cite actual evidence. Fix shortfalls within scope and verify again. Keep the original acceptance bar.
-- Report concisely as **what you wanted → what you can see now → how to verify**. If anything is still undecided, state its concrete impact and the smallest next step.
+After presenting the contract, **stop and wait for explicit approval** (clear go-ahead such as “confirmed,” “go ahead,” or “start”).
+- **Revision requests are not approval:** phrases like “change item X” or “swap this out” mean update the contract and ask for confirmation again on the affected items.
+- On partial approval, keep settled items and ask only about remaining items blocking execution.
+- If the direction changes later, reopen only the affected decisions and re-checks.
 
-**Done when** every finalized requirement and negative check has a verification status and corresponding evidence, and any unverified items and their potential impact are explicit.
+**Done when** explicit approval covers the contract and next action with zero `[To confirm]` items (or the full plan has been delivered for plan-only requests).
+
+## Step 4 · Execute against the contract and verify with evidence
+
+- Execute strictly within the approved contract and preserved checkpoints; optimize freely inside `[Open]` areas without violating hard bars or negative items. Stop on every declared downstream skill gate or approved sample checkpoint.
+- **High-risk upgrade:** Pair data deletion, irreversible changes, cross-module refactors, or core logic edits with **rerunnable tests and independent read-only review**.
+- **Positive verification:** Check each key outcome against actual output evidence.
+- **Negative verification (safely isolated):** Check failure conditions and prohibitions via **isolated simulation, dry runs, or static inspection—never trigger irreversible or side-effecting prohibited actions in a real environment**.
+- Inspect actual rendering for visual work, success and failure paths for flows, input-to-output lineage for data, and real effects/side effects for engineering.
+- Mark every item **Pass / Fail / Unverified** with concrete evidence. Anything lacking evidence is marked **Unverified**; fix shortfalls within scope without lowering the bar.
+- Report concisely as **what you wanted → what you can see now → key evidence and failures/unverified items**, plus the smallest next step if anything remains open.
+
+**Done when** every outcome, preserved checkpoint, and negative check in the approved contract has a status and real evidence, with any failures or unverified items stated plainly.
